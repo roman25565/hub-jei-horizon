@@ -1,0 +1,15 @@
+id = "hub_jei"
+name = "Progress: JEI"
+version = "0.5.0-hub.5"
+description = "Fork of JEI for Horizon (jei_horizon 0.5.0): client only, with Create machine recipes and a hide/show button. JEI by mezz, Horizon port by Dinorap4009 / Hark (MIT)."
+authors = ["mezz", "Dinorap4009", "Hark", "roman25565"]
+license = "MIT"
+homepage = "https://github.com/roman25565/hub-jei-horizon"
+issues = "https://github.com/roman25565/hub-jei-horizon/issues"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "44aab8a80f959afeb69e1e3ddc5d92cd0f0041e599d881101c8689e62dcfe14e1c022e439a0a69d585f28dc642f130ff80bb6434d796f71a81c19c0a94a854af"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

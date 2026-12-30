@@ -1,0 +1,24 @@
+# hub_jei 0.5.0-hub.5 build, 2026-12-30T20:05:04Z
+## cargo horizon-mod build --wasm (Rust 1.99.1, SDK ee172b7, cargo-horizon-mod from ee172b7), tail
+Built ./target/horizon-mod/hub_jei.hmod
+total 4572
+drwxr-xr-x 6 horizon horizon    4096 Dec 30 17:00 .
+drwxr-xr-x 3 horizon horizon    4096 Dec 30 16:54 ..
+-rw-r--r-- 1 horizon horizon    3442 Dec 30 17:00 .rustc_info.json
+drwxr-xr-x 3 horizon horizon    4096 Dec 30 16:54 group
+drwxr-xr-x 7 horizon horizon    4096 Dec 30 16:54 horizon-wasm
+-rw-r--r-- 1 horizon horizon 4649197 Dec 30 17:00 hub_jei.hmod
+drwxr-xr-x 2 horizon horizon    4096 Dec 30 16:54 std-artifacts
+drwxr-xr-x 3 horizon horizon    4096 Dec 30 16:54 wasm32-unknown-unknown
+[wasm]
+sha512 = "44aab8a80f959afeb69e1e3ddc5d92cd0f0041e599d881101c8689e62dcfe14e1c022e439a0a69d585f28dc642f130ff80bb6434d796f71a81c19c0a94a854af"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+
+## repack of mod/ with cargo horizon-mod build, compared with the release file
+644573022f9c3cd017bc22e450d25f00eb94f5daac8d9e7c69fd27c2770a0eae  target/horizon-mod/hub_jei.hmod
+644573022f9c3cd017bc22e450d25f00eb94f5daac8d9e7c69fd27c2770a0eae  hub_jei-0.5.0-hub.5.hmod (release)
+MATCH
+## cargo horizon-mod check hub_jei-0.5.0-hub.5.hmod
+hub_jei 0.5.0-hub.5 (mod, API 0.2, client)
+  4649197 bytes, SHA-256 644573022f9c3cd017bc22e450d25f00eb94f5daac8d9e7c69fd27c2770a0eae, unsigned
+## in game: Horizon ee172b7 client, single player with create_rs; Create recipe pages, loops, fluids, potions, mud mixing checked
