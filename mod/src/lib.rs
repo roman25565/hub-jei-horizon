@@ -49,9 +49,53 @@ const MOD_ID: &str = "hub_jei";
 /// The hidden items' file, beside `bookmarks.txt` (same format).
 const HIDDEN_FILE: &str = "hidden.txt";
 
-/// Our textures, copied from JEI's `textures/gui/sprites` (MIT).
+/// Our textures, copied from JEI's `textures/gui/sprites` (MIT). A name with a namespace
+/// (`minecraft:...`) is the game's own sprite, drawn from the player's copy.
 fn sprite_name(name: &str) -> String {
-    format!("{MOD_ID}:gui/sprites/{name}")
+    if name.contains(':') { name.to_string() } else { format!("{MOD_ID}:gui/sprites/{name}") }
+}
+
+/// Hub: our own flame, 14x14, drawn with fills (the registry refuses copies of the game's).
+/// `r` red, `o` orange, `y` yellow, `w` pale core; the unlit flame is the same shape in grey.
+const FLAME: [&str; 14] = [
+    "......r.......",
+    ".....ro.......",
+    ".....oor......",
+    "....royo...r..",
+    "...royyo..ro..",
+    "..r.oyyor.oo..",
+    "..roywyyo.yo..",
+    ".royywwyorooo.",
+    ".oyywwwyyoyyo.",
+    "royywwwwyyyyor",
+    "oyywwwwwwwyyyo",
+    "oyywwwwwwwwyyo",
+    ".oyyywwwwyyyo.",
+    "..ooyyyyyyoo..",
+];
+
+fn flame(draw: &mut dyn DrawContext, at: [f32; 2], from_row: usize, lit: bool) {
+    for (y, row) in FLAME.iter().enumerate().skip(from_row) {
+        for (x, c) in row.bytes().enumerate() {
+            let argb = match (lit, c) {
+                (_, b'.') => continue,
+                (false, _) => 0xFF8B_8B8B,
+                (true, b'r') => 0xFFD0_3A1C,
+                (true, b'o') => 0xFFF0_8A1E,
+                (true, b'y') => 0xFFFF_D23C,
+                (true, _) => 0xFFFF_F6B0,
+            };
+            draw.fill([at[0] + x as f32, at[1] + y as f32, 1.0, 1.0], argb);
+        }
+    }
+}
+
+/// Hub: our own scrollbar handle, a raised grey block (the registry refuses copies of the game's).
+fn scroll_marker(draw: &mut dyn DrawContext, r: Rect) {
+    draw.fill([r.x, r.y, r.w, r.h], 0xFF37_3737);
+    draw.fill([r.x, r.y, r.w - 1.0, r.h - 1.0], 0xFFFF_FFFF);
+    draw.fill([r.x + 1.0, r.y + 1.0, r.w - 2.0, r.h - 2.0], 0xFF8B_8B8B);
+    draw.fill([r.x + 1.0, r.y + 1.0, r.w - 3.0, r.h - 3.0], 0xFFC6_C6C6);
 }
 
 /// Nine-slice textures: `(name, [w, h], [left, right, top, bottom])`, from JEI's `.mcmeta`.
@@ -72,7 +116,6 @@ const RECIPE_PREVIEW_BACKGROUND: (&str, [f32; 2], [f32; 4]) = ("recipe_preview_b
 const RECIPE_OPTIONS_TAB: (&str, [f32; 2], [f32; 4]) = ("recipe_options_tab", [28.0, 28.0], [8.0, 9.0, 8.0, 8.0]);
 const RECIPE_CATALYST_SLOT: (&str, [f32; 2], [f32; 4]) = ("recipe_catalyst_slot_background", [18.0, 18.0], [4.0, 4.0, 4.0, 4.0]);
 const SCROLLBAR_BACKGROUND: (&str, [f32; 2], [f32; 4]) = ("scrollbar_background", [14.0, 50.0], [6.0, 6.0, 6.0, 6.0]);
-const SCROLLBAR_MARKER: (&str, [f32; 2], [f32; 4]) = ("scrollbar_marker", [12.0, 15.0], [2.0, 2.0, 2.0, 1.0]);
 const COMPLETION_BACKGROUND: (&str, [f32; 2], [f32; 4]) = ("completion_overlay_background", [20.0, 20.0], [1.0, 1.0, 1.0, 1.0]);
 /// JEI's 13-pixel buttons.
 const BTN_H: f32 = recipe_gui::BTN;
@@ -2379,7 +2422,7 @@ impl State {
             let inner = bar.h - 2.0;
             let mh = (inner * rows as f32 / total_rows as f32).max(15.0).floor();
             let my = bar.y + 1.0 + ((inner - mh) * scroll as f32 / max_scroll as f32).floor();
-            nine(draw, SCROLLBAR_MARKER, Rect::new(bar.x + 1.0, my, 12.0, mh));
+            scroll_marker(draw, Rect::new(bar.x + 1.0, my, 12.0, mh));
         }
         tooltip
     }
@@ -2725,12 +2768,12 @@ fn draw_deco(host: &dyn ClientHost, draw: &mut dyn DrawContext, deco: &Deco, o: 
         }
         Deco::Flame { x, y, animated } => {
             let at = [o[0] + x, o[1] + y];
-            sprite(draw, "icons/flame_empty", 14.0, 14.0, at);
+            flame(draw, at, 0, false);
             // Burns down over 300 ticks (15 s), as JEI's furnace flame.
             let left = if *animated { 1.0 - (millis % 15_000) as f32 / 15_000.0 } else { 1.0 };
             let h = (14.0 * left).ceil();
             if h > 0.0 {
-                draw.sprite(&sprite_name("icons/flame"), [0.0, 14.0 - h, 14.0, h], [at[0], at[1] + 14.0 - h, 14.0, h], None);
+                flame(draw, at, (14.0 - h) as usize, true);
             }
         }
         Deco::Shapeless { x, y } => {

@@ -1,0 +1,13 @@
+# hub_jei 0.5.0-hub.6 build, 2027-01-01T08:25:43Z
+Changes from 0.5.0-hub.5: the furnace flame and the scrollbar handle are drawn by the mod's own code (fills); the three PNGs copied from the game (icons/flame.png, icons/flame_empty.png, scrollbar_marker.png) are removed.
+## cargo horizon-mod build --wasm (Rust 1.99.1, SDK ee172b7)
+    Finished `horizon-wasm` profile [optimized] target(s) in 4m 28s
+Built ./target/horizon-mod/hub_jei.hmod
+## repack of mod/ with cargo horizon-mod build, compared with the release file
+2c86071d64374806ac0588f1b1afbd83c9da4fb7af50dc3c6a75abe26bad3a41  target/horizon-mod/hub_jei.hmod
+2c86071d64374806ac0588f1b1afbd83c9da4fb7af50dc3c6a75abe26bad3a41  hub_jei-0.5.0-hub.6.hmod (release)
+MATCH
+## cargo horizon-mod check
+hub_jei 0.5.0-hub.6 (mod, API 0.2, client)
+  4648793 bytes, SHA-256 2c86071d64374806ac0588f1b1afbd83c9da4fb7af50dc3c6a75abe26bad3a41, unsigned
+## in game: Horizon ee172b7 client, single player; smelting page flame (lit and burning down) checked

@@ -1759,7 +1759,7 @@
         "suspicious_stew_effects",
         "redstone_conductor"
       ],
-      "built_at": "src/lib.rs:3523"
+      "built_at": "src/lib.rs:3566"
     },
     {
       "id": "type:Block.components",
@@ -1867,7 +1867,7 @@
         "player_id",
         "uuid"
       ],
-      "built_at": "src/lib.rs:3826"
+      "built_at": "src/lib.rs:3869"
     },
     {
       "id": "type:ClientPlayerLoggingOutEvent.uuid",
@@ -1878,14 +1878,14 @@
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:3807"
+      "built_at": "src/lib.rs:3850"
     },
     {
       "id": "type:ClientTickPostEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "built": "full",
       "fields_hash": "e3b0c44298fc1c149afbf4c8996fb924",
-      "built_at": "src/lib.rs:3822"
+      "built_at": "src/lib.rs:3865"
     },
     {
       "id": "type:Clock",
@@ -2238,7 +2238,7 @@
         "z",
         "block"
       ],
-      "built_at": "src/lib.rs:163"
+      "built_at": "src/lib.rs:206"
     },
     {
       "id": "type:Hit.block",
@@ -2442,7 +2442,7 @@
         "creative",
         "lines"
       ],
-      "built_at": "src/lib.rs:3831"
+      "built_at": "src/lib.rs:3874"
     },
     {
       "id": "type:ItemTooltipEvent.creative",
@@ -2823,7 +2823,7 @@
       "fields": [
         "0"
       ],
-      "built_at": "src/lib.rs:3420"
+      "built_at": "src/lib.rs:3463"
     },
     {
       "id": "type:PayloadId.0",
@@ -3182,7 +3182,7 @@
       "fields": [
         "recipe_types"
       ],
-      "built_at": "src/lib.rs:3811"
+      "built_at": "src/lib.rs:3854"
     },
     {
       "id": "type:RegisterPayloadHandlersEvent",
@@ -3241,7 +3241,7 @@
         "field",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3730"
+      "built_at": "src/lib.rs:3773"
     },
     {
       "id": "type:ScreenCharTypedPreEvent.c",
@@ -3267,7 +3267,7 @@
       "fields": [
         "screen"
       ],
-      "built_at": "src/lib.rs:3790"
+      "built_at": "src/lib.rs:3833"
     },
     {
       "id": "type:ScreenClosingEvent.screen",
@@ -3291,7 +3291,7 @@
         "screen",
         "areas"
       ],
-      "built_at": "src/lib.rs:3714"
+      "built_at": "src/lib.rs:3757"
     },
     {
       "id": "type:ScreenExclusionAreasEvent.areas",
@@ -3313,7 +3313,7 @@
         "modifiers",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3723"
+      "built_at": "src/lib.rs:3766"
     },
     {
       "id": "type:ScreenKeyPressedPreEvent.key",
@@ -3338,7 +3338,7 @@
         "modifiers",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3753"
+      "built_at": "src/lib.rs:3796"
     },
     {
       "id": "type:ScreenMouseButtonPressedPreEvent.button",
@@ -3363,7 +3363,7 @@
         "modifiers",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3760"
+      "built_at": "src/lib.rs:3803"
     },
     {
       "id": "type:ScreenMouseButtonReleasedPreEvent.button",
@@ -3389,7 +3389,7 @@
         "modifiers",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3768"
+      "built_at": "src/lib.rs:3811"
     },
     {
       "id": "type:ScreenMouseDraggedPreEvent.button",
@@ -3418,7 +3418,7 @@
         "modifiers",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3775"
+      "built_at": "src/lib.rs:3818"
     },
     {
       "id": "type:ScreenMouseScrolledPreEvent.modifiers",
@@ -3441,7 +3441,7 @@
         "draw",
         "screen"
       ],
-      "built_at": "src/lib.rs:3699"
+      "built_at": "src/lib.rs:3742"
     },
     {
       "id": "type:ScreenRenderForegroundEvent.draw",
@@ -3460,7 +3460,7 @@
         "draw",
         "screen"
       ],
-      "built_at": "src/lib.rs:3707"
+      "built_at": "src/lib.rs:3750"
     },
     {
       "id": "type:ScreenRenderPostEvent.draw",
@@ -3626,7 +3626,7 @@
         "draw",
         "cancelled"
       ],
-      "built_at": "src/lib.rs:3786"
+      "built_at": "src/lib.rs:3829"
     },
     {
       "id": "type:SlotHighlightDrawEvent.draw",
@@ -3756,7 +3756,7 @@
         "count",
         "components"
       ],
-      "built_at": "src/lib.rs:166"
+      "built_at": "src/lib.rs:209"
     },
     {
       "id": "type:Stack.components",

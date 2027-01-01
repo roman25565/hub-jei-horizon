@@ -125,7 +125,7 @@ version = "0.1.0"
 
 [[package]]
 name = "hub-jei"
-version = "0.5.0-hub.5"
+version = "0.5.0-hub.6"
 dependencies = [
  "horizon-mod-api",
 ]

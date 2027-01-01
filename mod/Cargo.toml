@@ -1,6 +1,6 @@
 [package]
 name = "hub-jei"
-version = "0.5.0-hub.5"
+version = "0.5.0-hub.6"
 edition = "2024"
 license = "MIT"
 description = "Fork of JEI for Horizon (jei_horizon 0.5.0) for one server: client only, with Create machine recipes and a hide/show button. JEI by mezz, Horizon port by Dinorap4009 / Hark (MIT)."
